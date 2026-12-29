@@ -1,0 +1,19 @@
+{
+  "title": "Archive comment",
+  "group": "valid",
+  "why": "The end record is not at the very end.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "comment": "made by hand"
+  },
+  "expect": "extract",
+  "tree": {
+    "file.txt": "hello\n"
+  }
+}

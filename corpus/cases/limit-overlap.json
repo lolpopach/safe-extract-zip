@@ -1,0 +1,23 @@
+{
+  "title": "Entries that share the same data",
+  "group": "limits",
+  "why": "The trick behind the 46 MB to 4.5 PB zip bomb: many entries point at one block.",
+  "reference": "https://www.bamsoftware.com/hacks/zipbomb/",
+  "archive": {
+    "entries": [
+      {
+        "name": "a.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "a.txt",
+        "data": "hello\n",
+        "sharesDataOf": 0,
+        "central": {
+          "name": "b.txt"
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

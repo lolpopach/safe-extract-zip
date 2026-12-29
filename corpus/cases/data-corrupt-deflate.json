@@ -1,0 +1,23 @@
+{
+  "title": "Damaged compressed data",
+  "group": "integrity",
+  "why": "One byte inside the compressed stream is flipped.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": {
+          "repeat": "some ordinary text, repeated. ",
+          "count": 50
+        },
+        "method": "deflate"
+      }
+    ],
+    "corrupt": {
+      "entry": 0,
+      "byte": 2
+    }
+  },
+  "expect": "refuse"
+}

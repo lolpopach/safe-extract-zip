@@ -1,0 +1,19 @@
+{
+  "title": "More entries than allowed",
+  "group": "limits",
+  "why": "2,000 entries with maxEntries set to 1,000.",
+  "reference": "https://en.wikipedia.org/wiki/Zip_bomb",
+  "options": {
+    "maxEntries": 1000
+  },
+  "archive": {
+    "entries": [
+      {
+        "name": "{{n}}.txt",
+        "data": "hello\n",
+        "repeat": 2000
+      }
+    ]
+  },
+  "expect": "refuse"
+}

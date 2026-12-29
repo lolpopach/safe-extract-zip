@@ -1,0 +1,23 @@
+{
+  "title": "Unicode name of 6,000 bytes for a short plain name",
+  "group": "format",
+  "why": "A limit on names has to count for every kind of name.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "p",
+        "data": "x",
+        "extra": [
+          {
+            "unicodeName": {
+              "repeat": "./",
+              "count": 3000
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expect": "refuse"
+}

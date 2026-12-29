@@ -1,0 +1,25 @@
+{
+  "title": "UTF-8 name without the UTF-8 flag",
+  "group": "valid",
+  "why": "What Finder writes. extract-zip decodes it as CP437 and garbles it.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/132",
+  "archive": {
+    "entries": [
+      {
+        "name": "café.txt",
+        "data": "hello\n",
+        "local": {
+          "flags": 0
+        },
+        "central": {
+          "flags": 0
+        }
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "café.txt": "hello\n"
+  },
+  "debatable": "The specification says CP437, and extract-zip follows it. Guessing UTF-8 is what Node's zlib.ZipFile does."
+}

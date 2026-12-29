@@ -1,0 +1,18 @@
+{
+  "title": "Second end record inside the comment",
+  "group": "format",
+  "why": "Two readers can pick different directories from one file.",
+  "reference": "https://www.usenix.org/conference/usenixsecurity25/presentation/you",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "comment": {
+      "hex": "504b0506000000000000000000000000000000000000"
+    }
+  },
+  "expect": "refuse"
+}

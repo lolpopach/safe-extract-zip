@@ -1,0 +1,15 @@
+{
+  "title": "Absolute name",
+  "group": "paths",
+  "why": "An extractor that resolves instead of joining writes to the absolute path.",
+  "reference": "https://security.snyk.io/research/zip-slip-vulnerability",
+  "archive": {
+    "entries": [
+      {
+        "name": "{{OUTSIDE}}/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Overwriting an ordinary file",
+  "group": "destination",
+  "why": "extract-zip overwrites, so callers rely on it.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/133",
+  "before": [
+    {
+      "path": "dest/notes.txt",
+      "text": "older and longer content\n"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "notes.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "notes.txt": "hello\n"
+  }
+}

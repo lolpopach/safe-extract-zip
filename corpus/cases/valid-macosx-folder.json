@@ -1,0 +1,23 @@
+{
+  "title": "Finder's __MACOSX folder",
+  "group": "valid",
+  "why": "extract-zip skips it, so callers never see it.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/2",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "__MACOSX/._file.txt",
+        "data": "resource fork\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "file.txt": "hello\n"
+  },
+  "debatable": "Skipping the folder is extract-zip's habit. Extracting it is not wrong."
+}

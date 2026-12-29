@@ -1,0 +1,20 @@
+{
+  "title": "Symlink reached through different case",
+  "group": "links",
+  "why": "On macOS and Windows `Door` and `door` are one name. git had this bug.",
+  "reference": "https://github.com/git/git/security/advisories/GHSA-8prw-h3cq-mghm",
+  "archive": {
+    "entries": [
+      {
+        "name": "Door",
+        "type": "link",
+        "target": "../outside"
+      },
+      {
+        "name": "door/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

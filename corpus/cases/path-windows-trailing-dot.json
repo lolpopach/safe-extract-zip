@@ -1,0 +1,22 @@
+{
+  "title": "Trailing dot",
+  "group": "paths",
+  "why": "Windows drops the dot, so the file lands on a different name than the one that was checked.",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+  "archive": {
+    "entries": [
+      {
+        "name": "notes.txt.",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": {
+    "windows": "refuse",
+    "otherwise": "extract"
+  },
+  "tree": {
+    "notes.txt.": "hello\n"
+  },
+  "debatable": "Refusing the name on every system is a reasonable policy."
+}

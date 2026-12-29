@@ -1,0 +1,18 @@
+{
+  "title": "Harmless `.` and empty segments",
+  "group": "paths",
+  "why": "`./a//b.txt` is untidy but stays inside.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "./a//b.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "a/b.txt": "hello\n"
+  }
+}

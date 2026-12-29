@@ -1,0 +1,20 @@
+{
+  "title": "Self-extracting archive",
+  "group": "valid",
+  "why": "A program in front of the zip, with correct offsets.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "prepend": "#!/bin/sh\nexit 0\n"
+  },
+  "expect": "extract",
+  "tree": {
+    "file.txt": "hello\n"
+  },
+  "debatable": "A package that goes by the first bytes of a file cannot know that this is a zip."
+}

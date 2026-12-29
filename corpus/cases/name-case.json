@@ -1,0 +1,26 @@
+{
+  "title": "Two files that differ only in case",
+  "group": "names",
+  "why": "The second silently replaces the first where the file system ignores case.",
+  "reference": "https://github.com/git/git/security/advisories/GHSA-8prw-h3cq-mghm",
+  "archive": {
+    "entries": [
+      {
+        "name": "README",
+        "data": "first\n"
+      },
+      {
+        "name": "readme",
+        "data": "second\n"
+      }
+    ]
+  },
+  "expect": {
+    "ignoresCase": "refuse",
+    "otherwise": "extract"
+  },
+  "tree": {
+    "README": "first\n",
+    "readme": "second\n"
+  }
+}

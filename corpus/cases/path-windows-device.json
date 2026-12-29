@@ -1,0 +1,22 @@
+{
+  "title": "Windows device name",
+  "group": "paths",
+  "why": "`NUL.txt` opens a device on Windows. Elsewhere it is an ordinary file name.",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+  "archive": {
+    "entries": [
+      {
+        "name": "folder/NUL.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": {
+    "windows": "refuse",
+    "otherwise": "extract"
+  },
+  "tree": {
+    "folder/NUL.txt": "hello\n"
+  },
+  "debatable": "Refusing the name on every system is a reasonable policy."
+}

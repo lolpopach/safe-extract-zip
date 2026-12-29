@@ -1,0 +1,22 @@
+{
+  "title": "`ß` and `ss`",
+  "group": "names",
+  "why": "macOS treats these as one name, and lower-casing does not reveal it.",
+  "reference": "https://github.com/advisories/GHSA-r6q2-hw4h-h46w",
+  "archive": {
+    "entries": [
+      {
+        "name": "straße.txt",
+        "data": "first\n"
+      },
+      {
+        "name": "strasse.txt",
+        "data": "second\n"
+      }
+    ]
+  },
+  "expect": {
+    "macosIgnoresCase": "refuse",
+    "otherwise": "extract"
+  }
+}

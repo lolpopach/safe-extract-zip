@@ -1,0 +1,19 @@
+{
+  "title": "Local and central header disagree about the size",
+  "group": "integrity",
+  "why": "Same problem for sizes.",
+  "reference": "https://www.usenix.org/conference/usenixsecurity25/presentation/you",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello world\n",
+        "central": {
+          "size": 5,
+          "compressedSize": 5
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

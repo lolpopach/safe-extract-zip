@@ -1,0 +1,16 @@
+{
+  "title": "Symlink with an empty target",
+  "group": "links",
+  "why": "Has no meaning on any system.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "link",
+        "type": "link",
+        "target": ""
+      }
+    ]
+  },
+  "expect": "refuse"
+}

@@ -1,0 +1,26 @@
+{
+  "title": "An entry has two Unicode names",
+  "group": "format",
+  "why": "Some readers use the first, some the first whose checksum is right. The entry ends up under two names.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "a.txt",
+        "data": "hello\n",
+        "extra": [
+          {
+            "id": 28789,
+            "data": {
+              "hex": "0100000000622e747874"
+            }
+          },
+          {
+            "unicodeName": "c.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "expect": "refuse"
+}

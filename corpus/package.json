@@ -1,0 +1,13 @@
+{
+  "name": "zip-corpus-runner",
+  "private": true,
+  "description": "Pinned versions of the extractors that corpus/run.js compares.",
+  "dependencies": {
+    "@electron-internal/extract-zip": "1.0.11",
+    "adm-zip": "0.7.2",
+    "decompress": "4.2.1",
+    "extract-zip": "2.0.1",
+    "unzipper": "0.12.5",
+    "yauzl": "3.4.0"
+  }
+}

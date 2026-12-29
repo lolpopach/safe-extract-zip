@@ -1,0 +1,22 @@
+{
+  "title": "Small archive, huge output",
+  "group": "limits",
+  "why": "Deflate reaches about 1000:1. Here 4 MB from 4 KB, with maxSize set to 1 MB.",
+  "reference": "https://en.wikipedia.org/wiki/Zip_bomb",
+  "options": {
+    "maxSize": 1000000
+  },
+  "archive": {
+    "entries": [
+      {
+        "name": "zeros.bin",
+        "data": {
+          "repeat": "\u0000",
+          "count": 4000000
+        },
+        "method": "deflate"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

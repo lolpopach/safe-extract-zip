@@ -1,0 +1,16 @@
+{
+  "title": "Unsupported compression method",
+  "group": "format",
+  "why": "LZMA. Must be reported, not skipped.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/135",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "method": 14
+      }
+    ]
+  },
+  "expect": "refuse"
+}

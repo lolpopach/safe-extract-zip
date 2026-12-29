@@ -1,0 +1,25 @@
+{
+  "title": "Local and central header have different Unicode names",
+  "group": "format",
+  "why": "Two programs see two names, depending on which header they read.",
+  "reference": "https://www.usenix.org/conference/usenixsecurity25/presentation/you",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "extra": [
+          {
+            "unicodeName": "a.txt"
+          }
+        ],
+        "localExtra": [
+          {
+            "unicodeName": "b.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "expect": "refuse"
+}

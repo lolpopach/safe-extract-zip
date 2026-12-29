@@ -1,0 +1,21 @@
+{
+  "title": "Wrong checksum",
+  "group": "integrity",
+  "why": "The archive was damaged or altered after it was made.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "local": {
+          "crc": 1
+        },
+        "central": {
+          "crc": 1
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

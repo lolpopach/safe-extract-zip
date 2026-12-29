@@ -1,0 +1,20 @@
+{
+  "title": "Truncated download",
+  "group": "format",
+  "why": "The last 30 bytes are missing, which takes the end record with them.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/115",
+  "archive": {
+    "entries": [
+      {
+        "name": "a.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "b.txt",
+        "data": "hello\n"
+      }
+    ],
+    "truncate": 30
+  },
+  "expect": "refuse"
+}

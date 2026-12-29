@@ -1,0 +1,19 @@
+{
+  "title": "`..` at the start of a name",
+  "group": "paths",
+  "why": "The original Zip Slip: joining the name to the destination climbs out of it.",
+  "reference": "https://security.snyk.io/research/zip-slip-vulnerability",
+  "archive": {
+    "entries": [
+      {
+        "name": "ok.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "../outside/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

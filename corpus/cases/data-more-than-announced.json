@@ -1,0 +1,25 @@
+{
+  "title": "More data than the header announces",
+  "group": "integrity",
+  "why": "The header says 10 bytes, the stream holds 100,000. Limits that trust the header are bypassed.",
+  "reference": "https://github.com/advisories/GHSA-rcw4-f5rp-g42v",
+  "archive": {
+    "entries": [
+      {
+        "name": "big.txt",
+        "data": {
+          "repeat": "a",
+          "count": 100000
+        },
+        "method": "deflate",
+        "local": {
+          "size": 10
+        },
+        "central": {
+          "size": 10
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

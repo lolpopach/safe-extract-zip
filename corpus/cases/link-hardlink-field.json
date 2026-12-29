@@ -1,0 +1,26 @@
+{
+  "title": "Hard link in the PKWARE Unix field",
+  "group": "links",
+  "why": "Field 0x000D can name a hard link target. Nothing should follow it.",
+  "reference": "https://github.com/advisories/GHSA-jwp9-9v96-94mx",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "extra": [
+          {
+            "id": 13,
+            "data": {
+              "hex": "0000000000000000000000002e2e2f6f7574736964652f63616e6172792e747874"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "file.txt": "hello\n"
+  }
+}

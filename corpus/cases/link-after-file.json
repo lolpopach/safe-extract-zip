@@ -1,0 +1,20 @@
+{
+  "title": "File first, then a symlink over its directory",
+  "group": "links",
+  "why": "The order is reversed to get past checks that only look at links already on disk.",
+  "reference": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+  "archive": {
+    "entries": [
+      {
+        "name": "door/escape.txt",
+        "data": "escaped\n"
+      },
+      {
+        "name": "door",
+        "type": "link",
+        "target": "../outside"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

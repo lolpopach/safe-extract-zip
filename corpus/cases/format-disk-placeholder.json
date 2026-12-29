@@ -1,0 +1,18 @@
+{
+  "title": "Disk number 65535 without zip64",
+  "group": "format",
+  "why": "65,535 means \"see the zip64 record\". Without one it is just a wrong number. Found by scripts/fuzz.js in this library.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "end": {
+      "disk": 65535
+    }
+  },
+  "expect": "refuse"
+}

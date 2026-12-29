@@ -1,0 +1,19 @@
+{
+  "title": "Two files with the same name",
+  "group": "names",
+  "why": "One tool shows the first, another extracts the second. A review of the archive proves nothing.",
+  "reference": "https://github.com/advisories/GHSA-p634-w6r4-rjp2",
+  "archive": {
+    "entries": [
+      {
+        "name": "config.json",
+        "data": "reviewed\n"
+      },
+      {
+        "name": "config.json",
+        "data": "swapped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

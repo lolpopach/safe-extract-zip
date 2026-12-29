@@ -1,0 +1,22 @@
+{
+  "title": "Two files that differ only in Unicode form",
+  "group": "names",
+  "why": "One composed and one decomposed letter. macOS treats them as one name.",
+  "reference": "https://github.com/advisories/GHSA-r6q2-hw4h-h46w",
+  "archive": {
+    "entries": [
+      {
+        "name": "café.txt",
+        "data": "first\n"
+      },
+      {
+        "name": "cafe\u0301.txt",
+        "data": "second\n"
+      }
+    ]
+  },
+  "expect": {
+    "ignoresNormalization": "refuse",
+    "otherwise": "extract"
+  }
+}

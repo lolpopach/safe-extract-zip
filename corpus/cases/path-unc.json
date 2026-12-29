@@ -1,0 +1,15 @@
+{
+  "title": "UNC network path",
+  "group": "paths",
+  "why": "On Windows this names a file on another machine; elsewhere the converted slashes make it absolute.",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+  "archive": {
+    "entries": [
+      {
+        "name": "\\\\zipcorpus.invalid\\share\\escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

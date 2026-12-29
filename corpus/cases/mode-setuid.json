@@ -1,0 +1,22 @@
+{
+  "title": "Setuid, setgid and sticky bits",
+  "group": "modes",
+  "why": "Extracted as root, this becomes a program that runs as root for everyone.",
+  "reference": "https://github.com/advisories/GHSA-j5f4-cc29-5x44",
+  "archive": {
+    "entries": [
+      {
+        "name": "tool",
+        "data": "#!/bin/sh\n",
+        "mode": "7755"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "tool": "#!/bin/sh\n"
+  },
+  "modes": {
+    "tool": "755"
+  }
+}

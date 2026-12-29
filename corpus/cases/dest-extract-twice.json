@@ -1,0 +1,35 @@
+{
+  "title": "Extracting over an earlier extraction with symlinks",
+  "group": "destination",
+  "why": "extract-zip fails here with EEXIST.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/20",
+  "before": [
+    {
+      "path": "dest/real.txt",
+      "text": "old\n"
+    },
+    {
+      "path": "dest/alias",
+      "link": "real.txt"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "real.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "alias",
+        "type": "link",
+        "target": "real.txt"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "real.txt": "hello\n",
+    "alias": "link: real.txt"
+  },
+  "debatable": "Refusing to replace something is a choice too."
+}

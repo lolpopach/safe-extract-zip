@@ -1,0 +1,19 @@
+{
+  "title": "Local and central header disagree about the compression",
+  "group": "integrity",
+  "why": "One reader inflates, the other copies.",
+  "reference": "https://www.usenix.org/conference/usenixsecurity25/presentation/you",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "method": "deflate",
+        "local": {
+          "method": 0
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

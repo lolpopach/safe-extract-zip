@@ -1,0 +1,22 @@
+{
+  "title": "Extra field longer than its header",
+  "group": "format",
+  "why": "Another one.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "extra": [
+          {
+            "id": 1,
+            "data": "xx",
+            "length": 60000
+          }
+        ]
+      }
+    ]
+  },
+  "expect": "refuse"
+}

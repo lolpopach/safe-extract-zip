@@ -1,0 +1,25 @@
+{
+  "title": "The destination has a symlink to a file that does not exist yet",
+  "group": "destination",
+  "why": "Creating the file through the link creates it outside. On Windows even an exclusive open does that.",
+  "reference": "https://github.com/golang/go/issues/73702",
+  "before": [
+    {
+      "path": "dest/notes.txt",
+      "link": "../outside/new.txt"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "notes.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "notes.txt": "hello\n"
+  },
+  "debatable": "Refusing instead of replacing the link is just as safe."
+}

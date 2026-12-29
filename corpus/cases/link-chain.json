@@ -1,0 +1,29 @@
+{
+  "title": "Chain of symlinks that each look contained",
+  "group": "links",
+  "why": "`b` points to `a/..`. Read as text that is the destination itself, but `a` is a link, so the system ends up one level higher.",
+  "reference": "https://github.com/advisories/GHSA-hrh2-vp3x-79xf",
+  "archive": {
+    "entries": [
+      {
+        "name": "deep/down/",
+        "type": "dir"
+      },
+      {
+        "name": "deep/down/a",
+        "type": "link",
+        "target": "../.."
+      },
+      {
+        "name": "b",
+        "type": "link",
+        "target": "deep/down/a/.."
+      },
+      {
+        "name": "b/outside/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

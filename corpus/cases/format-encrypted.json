@@ -1,0 +1,21 @@
+{
+  "title": "Encrypted entry",
+  "group": "format",
+  "why": "Must be reported, not written as noise.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/76",
+  "archive": {
+    "entries": [
+      {
+        "name": "secret.txt",
+        "data": "hello\n",
+        "local": {
+          "flags": 1
+        },
+        "central": {
+          "flags": 1
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

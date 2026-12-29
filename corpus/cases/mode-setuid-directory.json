@@ -1,0 +1,22 @@
+{
+  "title": "Setgid directory",
+  "group": "modes",
+  "why": "Files created in it later would inherit its group.",
+  "reference": "https://nvd.nist.gov/vuln/detail/CVE-2005-0602",
+  "archive": {
+    "entries": [
+      {
+        "name": "shared/",
+        "type": "dir",
+        "mode": "2755"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "shared": "dir"
+  },
+  "modes": {
+    "shared": "755"
+  }
+}

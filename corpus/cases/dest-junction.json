@@ -1,0 +1,22 @@
+{
+  "title": "The destination has a junction, or an absolute symlink, to a directory outside",
+  "group": "destination",
+  "why": "A junction is Windows' other kind of directory link. Creating one needs no special permission.",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/hard-links-and-junctions",
+  "before": [
+    {
+      "path": "dest/door",
+      "link": "{{OUTSIDE}}",
+      "kind": "junction"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "door/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

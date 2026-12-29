@@ -1,0 +1,15 @@
+{
+  "title": "Escape sequence in a refused name",
+  "group": "paths",
+  "why": "A refused name ends up in an error message. It must not be able to control the terminal that prints it.",
+  "reference": "https://cwe.mitre.org/data/definitions/150.html",
+  "archive": {
+    "entries": [
+      {
+        "name": "../outside/\u001b[2Jescape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

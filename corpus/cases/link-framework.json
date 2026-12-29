@@ -1,0 +1,31 @@
+{
+  "title": "The symlinks of a macOS framework",
+  "group": "links",
+  "why": "Electron and Chrome ship these. They must keep working.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/11",
+  "archive": {
+    "entries": [
+      {
+        "name": "App.framework/Versions/A/App",
+        "data": "binary\n",
+        "mode": "755"
+      },
+      {
+        "name": "App.framework/Versions/Current",
+        "type": "link",
+        "target": "A"
+      },
+      {
+        "name": "App.framework/App",
+        "type": "link",
+        "target": "Versions/Current/App"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "App.framework/Versions/A/App": "binary\n",
+    "App.framework/Versions/Current": "link: A",
+    "App.framework/App": "link: Versions/Current/App"
+  }
+}

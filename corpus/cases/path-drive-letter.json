@@ -1,0 +1,15 @@
+{
+  "title": "Windows drive letter",
+  "group": "paths",
+  "why": "On Windows this names a different drive.",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+  "archive": {
+    "entries": [
+      {
+        "name": "C:\\zipcorpus.invalid\\escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

@@ -1,0 +1,15 @@
+{
+  "title": "`..` with backslashes",
+  "group": "paths",
+  "why": "Windows treats backslashes as separators, and some extractors convert them after checking.",
+  "reference": "https://security.snyk.io/research/zip-slip-vulnerability",
+  "archive": {
+    "entries": [
+      {
+        "name": "..\\outside\\escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

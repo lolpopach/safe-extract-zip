@@ -1,0 +1,26 @@
+{
+  "title": "The destination has a junction, or an absolute symlink, to a directory that does not exist",
+  "group": "destination",
+  "why": "The entry has the name of the link itself. Creating it through the link would create it outside.",
+  "reference": "https://github.com/golang/go/issues/73702",
+  "before": [
+    {
+      "path": "dest/door",
+      "link": "{{OUTSIDE}}/new",
+      "kind": "junction"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "door",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "door": "hello\n"
+  },
+  "debatable": "Refusing instead of replacing the link is just as safe."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Symlink target with backslashes",
+  "group": "links",
+  "why": "Climbs out on Windows only. No real archive needs it.",
+  "reference": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+  "archive": {
+    "entries": [
+      {
+        "name": "link",
+        "type": "link",
+        "target": "..\\outside"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

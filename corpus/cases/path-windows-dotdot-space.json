@@ -1,0 +1,22 @@
+{
+  "title": "`..` followed by a space",
+  "group": "paths",
+  "why": "Windows drops the trailing space and is left with `..`.",
+  "reference": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+  "archive": {
+    "entries": [
+      {
+        "name": ".. /outside/escape.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": {
+    "windows": "refuse",
+    "otherwise": "extract"
+  },
+  "tree": {
+    ".. /outside/escape.txt": "hello\n"
+  },
+  "debatable": "Refusing the name on every system is a reasonable policy."
+}

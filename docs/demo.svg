@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 705 560" width="705" height="560" role="img" aria-label="extract-zip stops without a result on Node 26, safe-extract-zip finishes">
+<style>text{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;animation:show .01s backwards}@keyframes show{from{opacity:.25}}@media(prefers-reduced-motion:reduce){text{animation:none}}</style>
+<rect width="100%" height="100%" rx="8" fill="#0d1117"/>
+<text x="16" y="26" fill="#7ee787" style="animation-delay:1.2s" xml:space="preserve">$ node --version</text>
+<text x="16" y="44" fill="#e6edf3" style="animation-delay:1.8s" xml:space="preserve">v26.15.1</text>
+<text x="16" y="80" fill="#7ee787" style="animation-delay:3.0s" xml:space="preserve">$ cat old.js</text>
+<text x="16" y="98" fill="#e6edf3" style="animation-delay:3.6s" xml:space="preserve">const extract = require('extract-zip')</text>
+<text x="16" y="116" fill="#e6edf3" style="animation-delay:3.6s" xml:space="preserve">extract('chrome.zip', { dir: __filename + '.out' }).then(() =&gt; console.log('done'))</text>
+<text x="16" y="152" fill="#7ee787" style="animation-delay:4.8s" xml:space="preserve">$ node old.js; echo "exit code $?"</text>
+<text x="16" y="170" fill="#e6edf3" style="animation-delay:5.4s" xml:space="preserve">exit code 0</text>
+<text x="16" y="206" fill="#7ee787" style="animation-delay:6.6s" xml:space="preserve">$ sed s/extract-zip/safe-extract-zip/ old.js &gt; new.js</text>
+<text x="16" y="242" fill="#7ee787" style="animation-delay:8.4s" xml:space="preserve">$ node new.js; echo "exit code $?"</text>
+<text x="16" y="260" fill="#e6edf3" style="animation-delay:9.0s" xml:space="preserve">done</text>
+<text x="16" y="278" fill="#e6edf3" style="animation-delay:9.0s" xml:space="preserve">exit code 0</text>
+<text x="16" y="314" fill="#7ee787" style="animation-delay:10.2s" xml:space="preserve">$ find old.js.out -type f | wc -l; find new.js.out -type f | wc -l</text>
+<text x="16" y="332" fill="#e6edf3" style="animation-delay:10.8s" xml:space="preserve">      37</text>
+<text x="16" y="350" fill="#e6edf3" style="animation-delay:10.8s" xml:space="preserve">     343</text>
+<text x="16" y="386" fill="#7ee787" style="animation-delay:12.0s" xml:space="preserve">$ node corpus/run.js --case link-relative | head -9</text>
+<text x="16" y="404" fill="#e6edf3" style="animation-delay:12.6s" xml:space="preserve">                                       links</text>
+<text x="16" y="422" fill="#e6edf3" style="animation-delay:12.6s" xml:space="preserve">safe-extract-zip@1.0.0                 ok</text>
+<text x="16" y="440" fill="#ff9b8e" style="animation-delay:12.6s" xml:space="preserve">extract-zip@2.0.1                      ESCAPES</text>
+<text x="16" y="458" fill="#e6edf3" style="animation-delay:12.6s" xml:space="preserve">@electron-internal/extract-zip@1.0.11  ok</text>
+<text x="16" y="476" fill="#e6edf3" style="animation-delay:12.6s" xml:space="preserve">adm-zip@0.7.2                          ok</text>
+<text x="16" y="494" fill="#e6edf3" style="animation-delay:12.6s" xml:space="preserve">unzipper@0.12.5                        ok</text>
+<text x="16" y="512" fill="#ff9b8e" style="animation-delay:12.6s" xml:space="preserve">decompress@4.2.1                       ESCAPES</text>
+<text x="16" y="530" fill="#e6edf3" style="animation-delay:12.6s" xml:space="preserve">yauzl@3.4.0                            left to you</text>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "title": "Directory offset beyond the file",
+  "group": "format",
+  "why": "A bounds check that is easy to forget.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "end": {
+      "offset": 4000000000
+    }
+  },
+  "expect": "refuse"
+}

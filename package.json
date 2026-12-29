@@ -1,0 +1,23 @@
+{
+  "name": "safe-extract-zip",
+  "version": "1.0.0",
+  "description": "Extracts zip files you do not trust. Drop-in replacement for extract-zip, no dependencies.",
+  "keywords": ["zip", "unzip", "extract", "extract-zip", "zip-slip", "security", "decompress"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/lolpopach/safe-extract-zip.git" },
+  "bugs": "https://github.com/lolpopach/safe-extract-zip/issues",
+  "homepage": "https://github.com/lolpopach/safe-extract-zip#readme",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "lib", "THIRD-PARTY-NOTICES.md"],
+  "engines": { "node": "^20.15.0 || >=22.2.0" },
+  "scripts": {
+    "test": "tsc && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/yauzl": "^2.10.3",
+    "typescript": "^5.9.0",
+    "yauzl": "3.4.0"
+  }
+}

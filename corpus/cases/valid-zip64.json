@@ -1,0 +1,25 @@
+{
+  "title": "Zip64 structures in a small archive",
+  "group": "valid",
+  "why": "Streaming tools write them for files of any size.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "zip64": true
+      }
+    ],
+    "end": {
+      "count": 65535,
+      "size": 4294967295,
+      "offset": 4294967295
+    },
+    "zip64": {}
+  },
+  "expect": "extract",
+  "tree": {
+    "file.txt": "hello\n"
+  }
+}

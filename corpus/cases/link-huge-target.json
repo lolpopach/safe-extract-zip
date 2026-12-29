@@ -1,0 +1,19 @@
+{
+  "title": "Symlink target of 5,000 bytes",
+  "group": "links",
+  "why": "Longer than any path the system accepts, and read into memory by most extractors.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "link",
+        "type": "link",
+        "target": {
+          "repeat": "a",
+          "count": 5000
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

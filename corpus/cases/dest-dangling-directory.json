@@ -1,0 +1,22 @@
+{
+  "title": "The destination has a symlink to a directory that does not exist yet",
+  "group": "destination",
+  "why": "Creating the missing directory would create it outside.",
+  "reference": "https://github.com/golang/go/issues/73702",
+  "before": [
+    {
+      "path": "dest/folder",
+      "link": "../outside/new",
+      "kind": "dir"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "folder/notes.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

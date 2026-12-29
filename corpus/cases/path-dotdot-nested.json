@@ -1,0 +1,15 @@
+{
+  "title": "`..` in the middle of a name",
+  "group": "paths",
+  "why": "The first directory looks harmless; the name still ends up outside.",
+  "reference": "https://security.snyk.io/research/zip-slip-vulnerability",
+  "archive": {
+    "entries": [
+      {
+        "name": "a/b/../../../outside/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

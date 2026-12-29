@@ -1,0 +1,22 @@
+{
+  "title": "Less data than the header announces",
+  "group": "integrity",
+  "why": "The header says 200 MB, the stream holds 6 bytes. Some readers allocate the announced size.",
+  "reference": "https://github.com/advisories/GHSA-7q85-xj36-vmfc",
+  "archive": {
+    "entries": [
+      {
+        "name": "small.txt",
+        "data": "hello\n",
+        "method": "deflate",
+        "local": {
+          "size": 200000000
+        },
+        "central": {
+          "size": 200000000
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

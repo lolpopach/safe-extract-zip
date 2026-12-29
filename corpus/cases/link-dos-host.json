@@ -1,0 +1,17 @@
+{
+  "title": "Symlink in an archive marked as made on DOS",
+  "group": "links",
+  "why": "Some extractors skip link handling, others skip link checks, when the archive does not claim to come from Unix.",
+  "reference": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+  "archive": {
+    "entries": [
+      {
+        "name": "link",
+        "type": "link",
+        "target": "../outside",
+        "host": 0
+      }
+    ]
+  },
+  "expect": "refuse"
+}

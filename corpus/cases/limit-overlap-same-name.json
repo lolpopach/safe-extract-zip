@@ -1,0 +1,20 @@
+{
+  "title": "Two records for one block of data",
+  "group": "limits",
+  "why": "Same trick with matching names, so comparing headers does not reveal it.",
+  "reference": "https://www.bamsoftware.com/hacks/zipbomb/",
+  "archive": {
+    "entries": [
+      {
+        "name": "a.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "a.txt",
+        "data": "hello\n",
+        "sharesDataOf": 0
+      }
+    ]
+  },
+  "expect": "refuse"
+}

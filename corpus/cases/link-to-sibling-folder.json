@@ -1,0 +1,24 @@
+{
+  "title": "Symlink that climbs but stays inside",
+  "group": "links",
+  "why": "Package managers create these.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/11",
+  "archive": {
+    "entries": [
+      {
+        "name": "lib/tool.js",
+        "data": "hello\n"
+      },
+      {
+        "name": "bin/tool",
+        "type": "link",
+        "target": "../lib/tool.js"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "lib/tool.js": "hello\n",
+    "bin/tool": "link: ../lib/tool.js"
+  }
+}

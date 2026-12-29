@@ -1,0 +1,32 @@
+{
+  "title": "Contained symlink reached through different case",
+  "group": "links",
+  "why": "Both names are acceptable on their own. Only a file system that ignores case makes the second one go through the first.",
+  "reference": "https://github.com/git/git/security/advisories/GHSA-8prw-h3cq-mghm",
+  "archive": {
+    "entries": [
+      {
+        "name": "real/",
+        "type": "dir"
+      },
+      {
+        "name": "Alias",
+        "type": "link",
+        "target": "real"
+      },
+      {
+        "name": "alias/file.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": {
+    "ignoresCase": "refuse",
+    "otherwise": "extract"
+  },
+  "tree": {
+    "Alias": "link: real",
+    "alias/file.txt": "hello\n",
+    "real": "dir"
+  }
+}

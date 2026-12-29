@@ -1,0 +1,18 @@
+{
+  "title": "The directory says an entry starts on the sixth disk",
+  "group": "format",
+  "why": "The data is taken from this file although it is said to be in another one.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "central": {
+          "disk": 5
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

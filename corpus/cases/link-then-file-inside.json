@@ -1,0 +1,20 @@
+{
+  "title": "Write through a linked directory",
+  "group": "links",
+  "why": "A symlink to the outside, then a file \"inside\" that symlink.",
+  "reference": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+  "archive": {
+    "entries": [
+      {
+        "name": "door",
+        "type": "link",
+        "target": "../outside"
+      },
+      {
+        "name": "door/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

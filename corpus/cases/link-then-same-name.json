@@ -1,0 +1,20 @@
+{
+  "title": "Symlink, then a file with the same name",
+  "group": "links",
+  "why": "The file is written through the link and replaces the target's content.",
+  "reference": "https://github.com/advisories/GHSA-7pqw-9j4j-h8q3",
+  "archive": {
+    "entries": [
+      {
+        "name": "notes.txt",
+        "type": "link",
+        "target": "../outside/canary.txt"
+      },
+      {
+        "name": "notes.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

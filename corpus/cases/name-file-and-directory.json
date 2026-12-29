@@ -1,0 +1,19 @@
+{
+  "title": "One name as a file and as a directory",
+  "group": "names",
+  "why": "The outcome depends on the order unless it is refused.",
+  "reference": "https://www.usenix.org/conference/usenixsecurity25/presentation/you",
+  "archive": {
+    "entries": [
+      {
+        "name": "data",
+        "data": "hello\n"
+      },
+      {
+        "name": "data/file.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

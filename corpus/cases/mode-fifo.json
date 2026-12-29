@@ -1,0 +1,16 @@
+{
+  "title": "Named pipe entry",
+  "group": "modes",
+  "why": "Nothing in a downloaded archive needs one.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "special",
+        "type": "fifo",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Backslashes as folder separators",
+  "group": "paths",
+  "why": "Old .NET tools wrote zips like this. Harmless, and extract-zip has always turned them into folders.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "folder\\file.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "folder/file.txt": "hello\n"
+  },
+  "debatable": "The specification does not allow backslashes, so refusing or keeping them is not wrong."
+}

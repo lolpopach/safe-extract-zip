@@ -1,0 +1,23 @@
+{
+  "title": "Data that runs past the end of the file",
+  "group": "integrity",
+  "why": "The announced compressed size does not fit in the archive.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "local": {
+          "compressedSize": 100000,
+          "size": 100000
+        },
+        "central": {
+          "compressedSize": 100000,
+          "size": 100000
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

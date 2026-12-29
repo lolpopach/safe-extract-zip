@@ -1,0 +1,21 @@
+{
+  "title": "The destination already holds a symlinked directory",
+  "group": "destination",
+  "why": "Left by an earlier archive or by the user. The new archive writes into it.",
+  "reference": "https://github.com/advisories/GHSA-vwc7-r8mq-g2x9",
+  "before": [
+    {
+      "path": "dest/door",
+      "link": "../outside"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "door/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

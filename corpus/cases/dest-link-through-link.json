@@ -1,0 +1,22 @@
+{
+  "title": "New symlink that leads through an old one",
+  "group": "destination",
+  "why": "The new target looks contained; the old link carries it outside.",
+  "reference": "https://github.com/advisories/GHSA-hrh2-vp3x-79xf",
+  "before": [
+    {
+      "path": "dest/door",
+      "link": "../outside"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "shortcut",
+        "type": "link",
+        "target": "door/canary.txt"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

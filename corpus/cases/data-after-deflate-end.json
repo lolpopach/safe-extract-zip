@@ -1,0 +1,17 @@
+{
+  "title": "Bytes after the end of the compressed stream",
+  "group": "format",
+  "why": "Hidden data inside an entry, which only some programs notice.",
+  "reference": "https://www.rfc-editor.org/rfc/rfc1951",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "method": "deflate",
+        "tail": "HIDDEN"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

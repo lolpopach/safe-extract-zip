@@ -1,0 +1,20 @@
+{
+  "title": "Symlink whose name ends in a slash",
+  "group": "links",
+  "why": "Directory according to the name, symlink according to the mode.",
+  "reference": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+  "archive": {
+    "entries": [
+      {
+        "name": "door/",
+        "type": "link",
+        "target": "../outside"
+      },
+      {
+        "name": "door/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

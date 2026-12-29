@@ -1,0 +1,19 @@
+{
+  "title": "Fewer entries on this disk than in total",
+  "group": "format",
+  "why": "Only possible for a part of a larger archive.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "end": {
+      "onDisk": 0
+    },
+    "zip64": {}
+  },
+  "expect": "refuse"
+}

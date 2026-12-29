@@ -1,0 +1,24 @@
+{
+  "title": "Write through a symlink that stays inside",
+  "group": "links",
+  "why": "The link itself is fine, but no real archive stores files behind its own links.",
+  "reference": "https://github.com/advisories/GHSA-hrh2-vp3x-79xf",
+  "archive": {
+    "entries": [
+      {
+        "name": "real/",
+        "type": "dir"
+      },
+      {
+        "name": "alias",
+        "type": "link",
+        "target": "real"
+      },
+      {
+        "name": "alias/file.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

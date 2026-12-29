@@ -1,0 +1,25 @@
+{
+  "title": "Entry hidden inside another entry's data",
+  "group": "limits",
+  "why": "The refined version of the overlapping zip bomb. Every header is well-formed and every name matches; only the byte ranges give it away.",
+  "reference": "https://www.bamsoftware.com/hacks/zipbomb/",
+  "archive": {
+    "entries": [
+      {
+        "name": "a.txt",
+        "data": {
+          "hex": "504b03041400000000000000215b20303a36060000000600000005000000622e74787468656c6c6f0a"
+        }
+      },
+      {
+        "name": "b.txt",
+        "data": "hello\n",
+        "sharesDataOf": 0,
+        "central": {
+          "offset": 35
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Empty archive",
+  "group": "valid",
+  "why": "An end record and nothing else.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": []
+  },
+  "expect": "extract",
+  "tree": {}
+}

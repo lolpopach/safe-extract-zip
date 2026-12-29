@@ -1,0 +1,16 @@
+{
+  "title": "Symlink that climbs out",
+  "group": "links",
+  "why": "The same with a relative target.",
+  "reference": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+  "archive": {
+    "entries": [
+      {
+        "name": "folder/link",
+        "type": "link",
+        "target": "../../outside/canary.txt"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

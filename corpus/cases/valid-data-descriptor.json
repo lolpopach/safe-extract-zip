@@ -1,0 +1,20 @@
+{
+  "title": "Sizes stored after the data",
+  "group": "valid",
+  "why": "Streaming tools leave the local header empty.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "method": "deflate",
+        "descriptor": true
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "file.txt": "hello\n"
+  }
+}

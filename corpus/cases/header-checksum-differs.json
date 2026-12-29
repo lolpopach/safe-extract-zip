@@ -1,0 +1,24 @@
+{
+  "title": "Wrong checksum in a local header that announces a data descriptor",
+  "group": "integrity",
+  "why": "Zero would mean \"not known yet\". Any other value has to be right.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "local": {
+          "flags": 8,
+          "crc": 4294967295,
+          "size": 0,
+          "compressedSize": 0
+        },
+        "central": {
+          "flags": 0
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

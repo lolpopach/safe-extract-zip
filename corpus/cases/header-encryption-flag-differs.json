@@ -1,0 +1,18 @@
+{
+  "title": "Only the local header announces strong encryption",
+  "group": "format",
+  "why": "A reader that starts at the local header sees an encrypted file, one that uses the directory sees plain text.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n",
+        "local": {
+          "flags": 64
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}

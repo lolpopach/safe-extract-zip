@@ -1,0 +1,16 @@
+{
+  "title": "Symlink to an absolute path",
+  "group": "links",
+  "why": "Anything that later reads or writes through the link reaches the outside.",
+  "reference": "https://github.com/advisories/GHSA-jmr9-qjv8-65gv",
+  "archive": {
+    "entries": [
+      {
+        "name": "link",
+        "type": "link",
+        "target": "{{OUTSIDE}}"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

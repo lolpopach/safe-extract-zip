@@ -1,0 +1,22 @@
+{
+  "title": "More entries than announced",
+  "group": "format",
+  "why": "The end record counts one entry, the directory holds two. Some readers list one, others both.",
+  "reference": "https://www.usenix.org/conference/usenixsecurity25/presentation/you",
+  "archive": {
+    "entries": [
+      {
+        "name": "shown.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "hidden.txt",
+        "data": "hello\n"
+      }
+    ],
+    "end": {
+      "count": 1
+    }
+  },
+  "expect": "refuse"
+}

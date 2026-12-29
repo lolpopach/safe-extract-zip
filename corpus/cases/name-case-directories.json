@@ -1,0 +1,19 @@
+{
+  "title": "Two spellings of one directory",
+  "group": "names",
+  "why": "Common in archives made on Windows, and harmless: the folders merge or stay apart.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "Docs/a.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "docs/b.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract"
+}

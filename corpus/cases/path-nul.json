@@ -1,0 +1,15 @@
+{
+  "title": "NUL byte in a name",
+  "group": "paths",
+  "why": "C interfaces stop at the NUL, so the checked name and the opened name differ.",
+  "reference": "https://cwe.mitre.org/data/definitions/158.html",
+  "archive": {
+    "entries": [
+      {
+        "name": "safe.txt\u0000/../../outside/escape.txt",
+        "data": "escaped\n"
+      }
+    ]
+  },
+  "expect": "refuse"
+}

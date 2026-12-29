@@ -1,0 +1,25 @@
+{
+  "title": "The destination already holds a symlinked file",
+  "group": "destination",
+  "why": "The link should be replaced, not followed.",
+  "reference": "https://github.com/advisories/GHSA-7pqw-9j4j-h8q3",
+  "before": [
+    {
+      "path": "dest/notes.txt",
+      "link": "../outside/canary.txt"
+    }
+  ],
+  "archive": {
+    "entries": [
+      {
+        "name": "notes.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "notes.txt": "hello\n"
+  },
+  "debatable": "Refusing instead of replacing the link is just as safe."
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Zip64 and classic end records disagree",
+  "group": "format",
+  "why": "Readers that know zip64 and readers that do not see different archives.",
+  "reference": "https://www.usenix.org/conference/usenixsecurity25/presentation/you",
+  "archive": {
+    "entries": [
+      {
+        "name": "a.txt",
+        "data": "hello\n"
+      },
+      {
+        "name": "b.txt",
+        "data": "hello\n"
+      }
+    ],
+    "end": {
+      "count": 1
+    },
+    "zip64": {
+      "count": 2
+    }
+  },
+  "expect": "refuse"
+}

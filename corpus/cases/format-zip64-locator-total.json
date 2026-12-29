@@ -1,0 +1,18 @@
+{
+  "title": "Zip64 locator that announces no disk at all",
+  "group": "format",
+  "why": "Go's archive/zip insists on 1 here too.",
+  "reference": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "zip64": {
+      "disks": 0
+    }
+  },
+  "expect": "refuse"
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Harmless name, hostile Unicode Path field",
+  "group": "paths",
+  "why": "The Info-ZIP extra field 0x7075 replaces the visible name. A check on the plain name misses it.",
+  "reference": "https://libzip.org/specifications/extrafld.txt",
+  "archive": {
+    "entries": [
+      {
+        "name": "safe.txt",
+        "data": "escaped\n",
+        "extra": [
+          {
+            "unicodeName": "../outside/escape.txt"
+          }
+        ]
+      }
+    ]
+  },
+  "expect": "refuse"
+}

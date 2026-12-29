@@ -1,0 +1,19 @@
+{
+  "title": "Few entries, many directories",
+  "group": "limits",
+  "why": "20 names that need 2,000 folders, with maxEntries set to 1,000.",
+  "reference": "https://cwe.mitre.org/data/definitions/409.html",
+  "options": {
+    "maxEntries": 1000
+  },
+  "archive": {
+    "entries": [
+      {
+        "name": "{{n}}/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/file.txt",
+        "data": "hello\n",
+        "repeat": 20
+      }
+    ]
+  },
+  "expect": "refuse"
+}

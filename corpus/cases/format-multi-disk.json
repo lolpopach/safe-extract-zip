@@ -1,0 +1,18 @@
+{
+  "title": "Part of a multi-disk archive",
+  "group": "format",
+  "why": "Must be reported, not half extracted.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/137",
+  "archive": {
+    "entries": [
+      {
+        "name": "file.txt",
+        "data": "hello\n"
+      }
+    ],
+    "end": {
+      "disk": 3
+    }
+  },
+  "expect": "refuse"
+}

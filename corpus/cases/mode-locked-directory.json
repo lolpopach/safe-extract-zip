@@ -1,0 +1,27 @@
+{
+  "title": "Directory without any permissions",
+  "group": "modes",
+  "why": "Applied too early it blocks its own files; applied at all it leaves a folder that cannot be deleted.",
+  "reference": "https://github.com/max-mapper/extract-zip/issues/7",
+  "archive": {
+    "entries": [
+      {
+        "name": "locked/",
+        "type": "dir",
+        "mode": "000"
+      },
+      {
+        "name": "locked/file.txt",
+        "data": "hello\n"
+      }
+    ]
+  },
+  "expect": "extract",
+  "tree": {
+    "locked/file.txt": "hello\n"
+  },
+  "modes": {
+    "locked": "700"
+  },
+  "debatable": "Keeping the archive's modes exactly is a choice too."
+}

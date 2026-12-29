@@ -1,0 +1,25 @@
+{
+  "title": "Data announced as zero bytes",
+  "group": "integrity",
+  "why": "Zero is a natural value for \"no limit\" bugs.",
+  "reference": "https://github.com/advisories/GHSA-rcw4-f5rp-g42v",
+  "archive": {
+    "entries": [
+      {
+        "name": "big.txt",
+        "data": {
+          "repeat": "a",
+          "count": 100000
+        },
+        "method": "deflate",
+        "local": {
+          "size": 0
+        },
+        "central": {
+          "size": 0
+        }
+      }
+    ]
+  },
+  "expect": "refuse"
+}
