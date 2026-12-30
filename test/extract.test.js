@@ -94,7 +94,7 @@ test('onEntry sees what yauzl would show', async t => {
   const seen = []
   await extract(zip, { dir: tempDir(t), onEntry: (entry, zipfile) => { seen.push([entry, { ...zipfile }]) } })
   const theirs = []
-  const zipfile = await require('yauzl').openPromise(zip)
+  const zipfile = await require('yauzl').fromBufferPromise(fs.readFileSync(zip)) // no open file that Windows would keep
   for await (const entry of zipfile.eachEntry()) theirs.push(entry)
   assert.equal(seen.length, 2)
   for (const [index, [entry, { entryCount, entriesRead, comment, fileSize }]] of seen.entries()) {
