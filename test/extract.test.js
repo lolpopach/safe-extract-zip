@@ -184,6 +184,18 @@ test('cleaning up goes on when one step fails, and the first problem is the one 
   await extract(write(t, { entries: [file('sub/', '')] }), { dir }) // only the archive, which was read completely
 })
 
+test('a link that could not be looked at after it was made is removed', async t => {
+  const dir = tempDir(t)
+  let made = false
+  patch(t, {
+    symlink: symlink => async (target, at) => { await symlink(target, at); if (path.basename(at) === 'escape') made = true },
+    lstat: lstat => async (...args) => { if (made) throw new Error('lstat failed'); return lstat(...args) }
+  })
+  fs.symlinkSync('..', path.join(dir, 'door'))
+  await assert.rejects(extract(write(t, { entries: [{ name: 'escape', type: 'link', target: 'door' }] }), { dir }), { message: 'lstat failed' })
+  assert.deepEqual(fs.readdirSync(dir), ['door'])
+})
+
 test('cleaning up leaves what something else put in the place', async t => {
   const dir = tempDir(t)
   const at = name => path.join(dir, name)

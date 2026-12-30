@@ -38,8 +38,8 @@ const identity = stats => stats.ino ? `${stats.dev}:${stats.ino}` : undefined
 /** Cleaning up: never throws, or it would hide the error that led here. Leaves what is no longer ours. @param {string} dest @param {bigint} [ino] of the file or link this run created, if known */
 async function discard (dest, ino) {
   try {
-    const stats = await look(dest)
-    if (stats && (ino === undefined || stats.ino === ino)) await fs.unlink(dest)
+    if (ino !== undefined && (await look(dest))?.ino !== ino) return
+    await fs.unlink(dest)
   } catch {}
 }
 
