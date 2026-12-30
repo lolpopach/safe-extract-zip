@@ -199,16 +199,22 @@ test('a link that could not be looked at after it was made is removed', async t 
 test('cleaning up leaves what something else put in the place', async t => {
   const dir = tempDir(t)
   const at = name => path.join(dir, name)
-  const replace = name => { fs.unlinkSync(at(name)); fs.writeFileSync(at(name), 'not ours') }
+  const other = path.join(tempDir(t), 'moved')
   patch(t, {
     open: open => async (target, ...rest) => {
       const handle = await open(target, ...rest)
-      if (target === at('file')) replace('file')
+      if (target === at('file')) {
+        fs.renameSync(target, other) // older Node versions on Windows keep the name of a deleted file until it is closed
+        fs.writeFileSync(target, 'not ours')
+      }
       return handle
     },
     symlink: symlink => async (target, name) => {
       await symlink(target, name)
-      if (name === at('escape')) replace('link')
+      if (name === at('escape')) {
+        fs.unlinkSync(at('link')) // not moved: Linux gives the freed inode number to the next file
+        fs.writeFileSync(at('link'), 'not ours')
+      }
     }
   })
   const wrong = { crc: 1 }
