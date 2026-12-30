@@ -35,10 +35,11 @@ const look = at => fs.lstat(at, { bigint: true }).catch(err => {
 /** Undefined where the file system has no inode numbers. @param {import('node:fs').BigIntStats} stats */
 const identity = stats => stats.ino ? `${stats.dev}:${stats.ino}` : undefined
 
-/** Cleaning up: never throws, or it would hide the error that led here. Leaves what is no longer ours. @param {string} dest @param {bigint} [ino] of the file or link this run created, if known */
-async function discard (dest, ino) {
+/** Cleaning up: never throws, or it would hide the error that led here. Leaves what is no longer ours. @param {string} dest @param {bigint | undefined} ino of the file or link this run created, if known @param {boolean} isLink Linux gives a freed inode number to the next file, so the number alone is not enough */
+async function discard (dest, ino, isLink) {
   try {
-    if (ino !== undefined && (await look(dest))?.ino !== ino) return
+    const stats = ino === undefined ? undefined : await look(dest)
+    if (ino !== undefined && (stats?.ino !== ino || stats.isSymbolicLink() !== isLink)) return
     await fs.unlink(dest)
   } catch {}
 }
@@ -175,7 +176,7 @@ class Extraction {
     } catch (err) {
       const ours = await handle.stat({ bigint: true }).catch(() => undefined)
       await handle.close().catch(() => {})
-      await discard(dest, ours?.ino)
+      await discard(dest, ours?.ino, false)
       throw err
     }
   }
@@ -199,7 +200,7 @@ class Extraction {
       // Only now: a link can lead through another one that comes later in the archive.
       for (const step of steps) await this.follow(step, step.name, 1)
     } catch (err) {
-      for (const { dest, ino } of made) await discard(dest, ino)
+      for (const { dest, ino } of made) await discard(dest, ino, true)
       throw err
     }
   }

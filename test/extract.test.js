@@ -315,7 +315,7 @@ test('nothing is opened or created where something exists already', async t => {
   const promises = require('node:fs/promises')
   const { open, mkdir } = promises
   t.after(() => Object.assign(promises, { open, mkdir }))
-  const dir = fs.realpathSync.native(tempDir(t)) // the library gets the same long form on Windows
+  const dir = tempDir(t)
   let checked = 0
   const check = original => async (target, ...rest) => {
     if (String(target).startsWith(dir + path.sep)) {

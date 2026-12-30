@@ -123,7 +123,7 @@ too little for a dependency and the extra time.
 What speaks against it: nobody but its author has used this reader. It is therefore compared with yauzl. The fuzzer checks that both see the same entries in every
 archive that is accepted, and the 251 archives above were listed identically.
 
-There are 718 lines to read, comments included (`wc -l index.js lib/*.js`). extract-zip 2.0.1 installs about 2,800 lines of JavaScript in 12 packages, not counting their tests.
+There are 719 lines to read, comments included (`wc -l index.js lib/*.js`). extract-zip 2.0.1 installs about 2,800 lines of JavaScript in 12 packages, not counting their tests.
 
 ## Windows, FAT and exFAT
 
