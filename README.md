@@ -17,6 +17,8 @@ Do you need it?
 
 ## Install
 
+> **Not on npm yet.** Until version 1.0.0 is released here, do not install a package with this name: it would not be this one.
+
 ```sh
 npm install safe-extract-zip
 ```

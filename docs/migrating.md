@@ -1,5 +1,7 @@
 # Moving from extract-zip
 
+> **Not on npm yet.** Until version 1.0.0 is released, do not install a package with this name: it would not be this one.
+
 ## Your own code
 
 ```sh
