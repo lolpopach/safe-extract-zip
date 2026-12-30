@@ -29,7 +29,7 @@ This also holds when `dir` already contains files and links from an earlier arch
   not removed if the archive does not name them.
 - **A crash.** If the process is killed, the file it was writing stays, incomplete. Data is not flushed with `fsync`.
 - **Hidden data.** Bytes between entries are ignored, and so are the contents of data descriptors.
-- **Windows and Linux in practice.** The rules for both are written and unit tested, but the author ran everything on macOS only.
+- **Windows and Linux in practice.** The tests run there in CI. Everything else (large archives, the comparison of speed, case-insensitive and FAT volumes) was tried on macOS only.
 
 ## When something is refused
 
@@ -127,7 +127,8 @@ There are 719 lines to read, comments included (`wc -l index.js lib/*.js`). extr
 
 ## Windows, FAT and exFAT
 
-None of this has run on Windows yet. The rules come from the documentation and the source code of Node and libuv.
+The rules come from the documentation and the source code of Node and libuv. The tests run on Windows in CI, except 9 that need chains of symlinks or Unix permissions. What the points
+below say about junctions and mounted volumes was not tried.
 
 - **Looking first.** Windows has no `O_NOFOLLOW`, and creating a file "only if it is new" follows a symlink whose target is missing
   ([golang/go#73702](https://github.com/golang/go/issues/73702) is the same problem in Go). That is why `lstat` comes before every create, on all systems.

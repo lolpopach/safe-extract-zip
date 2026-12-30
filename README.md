@@ -121,7 +121,7 @@ Reproduce with `node scripts/bench.js <archive.zip>`.
 - Some errors only show while writing: damaged data, a full disk, an abort, or an entry that meets a link, a directory or a name that counts as the same
   on that disk (`a` and `A`). The files written before that stay. Extract into a new directory and rename it if you need all or nothing.
 - An upload can ask for many tiny directories. Lower `maxEntries` and pass a `signal`, as above.
-- It has been run on macOS only, on Node 20, 22, 24 and 26. The tests for Linux and Windows are set up in CI but have not run yet. On Windows, creating symlinks needs Developer Mode or a privilege.
+- The tests run on Linux, macOS and Windows, on Node 20, 22, 24 and 26. On Windows 9 of the 148 are skipped, among them those for chains of symlinks and for permissions. Use beyond the tests was on macOS only. On Windows, creating symlinks needs Developer Mode or a privilege.
 - It is new. yauzl has ten years of use behind it, this reader has none.
 - No encryption, no other compression methods, no creating archives, no command line program.
 
