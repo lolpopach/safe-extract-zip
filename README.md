@@ -17,7 +17,7 @@ Do you need it?
 
 ## Install
 
-> **Not on npm yet.** Until version 1.0.0 is released here, do not install a package with this name: it would not be this one.
+> **Release candidate.** npm has 1.0.0-rc.1; 1.0.0 follows. The `overrides` line below works from 1.0.0 on.
 
 ```sh
 npm install safe-extract-zip
