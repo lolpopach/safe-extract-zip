@@ -1,7 +1,5 @@
 # Moving from extract-zip
 
-> **Release candidate.** npm has 1.0.0-rc.1; 1.0.0 follows. The `overrides` lines below work from 1.0.0 on.
-
 ## Your own code
 
 ```sh
